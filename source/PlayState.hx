@@ -12,6 +12,7 @@ class PlayState extends FlxState
 	public var bg:FlxSprite;
 
 	public var left:Bool = false;
+	public var moving:Bool = false;
 
 	override public function create()
 	{
@@ -44,15 +45,27 @@ class PlayState extends FlxState
 				bgSide.x += bgSide.width;
 		}
 
-		if (FlxG.keys.justReleased.LEFT)
+		if (FlxG.keys.justReleased.LEFT && !moving)
+		{
+			moving = true;
 			left = true;
-		if (FlxG.keys.justReleased.RIGHT)
+		}
+		if (FlxG.keys.justReleased.RIGHT && !moving)
+		{
+			moving = true;
 			left = false;
+		}
 
 		/** idgaf **/
-		if (FlxG.keys.justReleased.A)
+		if (FlxG.keys.justReleased.A && !moving)
+		{
+			moving = true;
 			left = true;
-		if (FlxG.keys.justReleased.D)
+		}
+		if (FlxG.keys.justReleased.D && !moving)
+		{
+			moving = true;
 			left = false;
+		}
 	}
 }
