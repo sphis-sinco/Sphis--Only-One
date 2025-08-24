@@ -3,7 +3,11 @@ package;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxState;
+import flixel.group.FlxSpriteGroup;
 import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
 import lime.app.Application;
 
 class PlayState extends FlxState
@@ -20,6 +24,7 @@ class PlayState extends FlxState
 		bgSide.scale.set(4, 4);
 		bgSide.updateHitbox();
 		add(bgSide);
+
 		bg = new FlxSprite().loadGraphic(Assets.getImagePath('bg-section'));
 		bg.scale.set(4, 4);
 		bg.updateHitbox();
@@ -37,13 +42,13 @@ class PlayState extends FlxState
 		super.update(elapsed);
 
 		bgSide.screenCenter();
-		switch (left)
-		{
-			case true:
-				bgSide.x -= bgSide.width;
-			case false:
-				bgSide.x += bgSide.width;
-		}
+		/* switch (left)
+			{
+				case true:
+					bgSide.x -= bgSide.width;
+				case false:
+					bgSide.x += bgSide.width;
+		}*/
 
 		if (FlxG.keys.justReleased.LEFT && !moving)
 		{
@@ -66,6 +71,28 @@ class PlayState extends FlxState
 		{
 			moving = true;
 			left = false;
+		}
+
+		if (moving)
+		{
+			FlxTween.tween(bg, {x: (left) ? (640 + 64) : -(640 + 64)}, 0.5, {
+				onComplete: tween ->
+				{
+					left = !left;
+					bg.x = (left) ? (640 + 64) : -(640 + 64);
+				}
+			});
+
+			FlxTimer.wait(1, () ->
+			{
+				FlxTween.cancelTweensOf(bg);
+				FlxTween.tween(bg, {x: 0}, 0.5, {
+					onComplete: tween ->
+					{
+						moving = false;
+					}
+				});
+			});
 		}
 	}
 }
