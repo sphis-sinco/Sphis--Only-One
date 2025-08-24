@@ -11,6 +11,8 @@ class PlayState extends FlxState
 	public var bgSide:FlxSprite;
 	public var bg:FlxSprite;
 
+	public var left:Bool = false;
+
 	override public function create()
 	{
 		bgSide = new FlxSprite().loadGraphic(Assets.getImagePath('bg-hall'));
@@ -23,8 +25,6 @@ class PlayState extends FlxState
 		add(bg);
 
 		bg.screenCenter();
-		bgSide.screenCenter();
-		bgSide.x -= bgSide.width;
 
 		add(new FlxText(0, 0, FlxG.width, '${Application.current.meta.get('file')}.${Main.BUILD}'));
 
@@ -34,5 +34,25 @@ class PlayState extends FlxState
 	override public function update(elapsed:Float)
 	{
 		super.update(elapsed);
+
+		bgSide.screenCenter();
+		switch (left)
+		{
+			case true:
+				bgSide.x -= bgSide.width;
+			case false:
+				bgSide.x += bgSide.width;
+		}
+
+		if (FlxG.keys.justReleased.LEFT)
+			left = true;
+		if (FlxG.keys.justReleased.RIGHT)
+			left = false;
+
+		/** idgaf **/
+		if (FlxG.keys.justReleased.A)
+			left = true;
+		if (FlxG.keys.justReleased.D)
+			left = false;
 	}
 }
